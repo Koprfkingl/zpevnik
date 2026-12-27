@@ -1,0 +1,4 @@
+# Písničky a zálohy do veřejného repozitáře nepatří
+*.pdf
+zpevnik-zaloha-*.json
+.DS_Store
