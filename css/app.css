@@ -633,7 +633,7 @@ svg.i {
     border-radius: 20px;
   }
   .top > *,
-  .top input,
+  .top #q,
   .chips,
   .list > *,
   .list h3,
