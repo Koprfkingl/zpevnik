@@ -65,7 +65,7 @@ function list() {
   ].join("");
   if (!A.length) {
     $("list").innerHTML =
-      `<div class="empty"><h3>Zatím tu nic není</h3><p>Písničky zůstávají jen v tomhle zařízení. Nikdo jiný je neuvidí.</p><button class="big" data-act="file">Nahrát písničky ze souborů</button><button class="big alt" data-act="find">Najít písničku na internetu</button><button class="big alt" data-act="write">Napsat nebo vložit text</button>${canInstall() ? '<button class="big alt" data-act="install">Přidat appku na plochu</button>' : ""}</div>`;
+      `<div class="empty"><h3>Zatím tu nic není</h3><p>Písničky zůstávají jen v tomhle zařízení. Nikdo jiný je neuvidí.</p>${iosTab ? "<p><b>Na iPhonu začni tímhle:</b> v Safari dej Sdílet, Přidat na plochu a písničky nahraj až v appce z plochy. Safari by je jinak mohl po čase smazat.</p>" : ""}<button class="big" data-act="file">Nahrát písničky ze souborů</button><button class="big alt" data-act="find">Najít písničku na internetu</button><button class="big alt" data-act="write">Napsat nebo vložit text</button>${canInstall() ? '<button class="big alt" data-act="install">Přidat appku na plochu</button>' : ""}</div>`;
     return;
   }
   const row = (s, i) => {
@@ -903,7 +903,7 @@ function newPl(id) {
 function addSheet() {
   sheet(
     "Přidat písničky",
-    `<button class="big" data-n="1">Najít na internetu</button><button class="big alt" data-f="1">Vybrat soubory</button><button class="big alt" data-w="1">Napsat nebo vložit text</button><p>Soubory můžou být PDF s písničkami nebo záloha zpěvníku. Z prohlížeče v Androidu jde text i PDF poslat rovnou přes Sdílet.</p>`,
+    `<button class="big" data-n="1">Najít na internetu</button><button class="big alt" data-f="1">Vybrat soubory</button><button class="big alt" data-w="1">Napsat nebo vložit text</button><p>Soubory můžou být PDF s písničkami nebo záloha zpěvníku. ${ios ? "" : "Z prohlížeče v Androidu jde text i PDF poslat rovnou přes Sdílet."}</p>`,
     (d) => {
       if (d.f) {
         close();
@@ -931,7 +931,7 @@ function findSheet(t = "") {
   const V = S.draft || { t: "", a: "" };
   sheet(
     "Najít na internetu",
-    `<label class="fld">Název<input id="ft" value="${esc(V.t)}" placeholder="Třeba Nothing Else Matters"></label><label class="fld">Interpret, když ho víš<input id="fa" value="${esc(V.a)}"></label><p id="fd" hidden></p><div id="fl"></div><p id="fh">Na stránce označ text i s akordy, začni už řádkem s akordy. Pak dej Sdílet a vyber Zpěvník, nebo text zkopíruj a vrať se sem.</p><button class="big" data-ok="1">Mám zkopírováno, vložit</button>`,
+    `<label class="fld">Název<input id="ft" value="${esc(V.t)}" placeholder="Třeba Nothing Else Matters"></label><label class="fld">Interpret, když ho víš<input id="fa" value="${esc(V.a)}"></label><p id="fd" hidden></p><div id="fl"></div><p id="fh">Na stránce označ text i s akordy, začni už řádkem s akordy. ${ios ? "Pak ho zkopíruj a vrať se sem." : "Pak dej Sdílet a vyber Zpěvník, nebo text zkopíruj a vrať se sem."}</p><button class="big" data-ok="1">Mám zkopírováno, vložit</button>`,
     (d) => {
       if (!d.ok) return;
       if (!$("ft").value.trim()) return $("ft").focus();
@@ -1266,6 +1266,10 @@ async function shared() {
 /* ---- instalace, displej, tlačítko Zpět ---- */
 let prompt0 = null;
 const canInstall = () => !!prompt0;
+/* iPhone a iPad: instaluje se ručně, appka na ploše má vlastní úložiště a Sdílet do ní nejde. */
+const ios =
+  /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1);
+const iosTab = ios && !matchMedia("(display-mode: standalone)").matches && !navigator.standalone;
 async function install() {
   const p = prompt0;
   prompt0 = null;

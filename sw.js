@@ -1,5 +1,5 @@
 // Offline provoz: celá appka leží v cache. Verzi a seznam souborů doplňuje tools/verze.mjs.
-const VERSION = "df5ca68c9add";
+const VERSION = "394e980c73ed";
 const FILES = [
   "./",
   "manifest.webmanifest",

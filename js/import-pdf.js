@@ -25,7 +25,14 @@ export async function readPdf(data, fileName = "") {
 }
 
 async function readPage(page) {
-  const { items, styles } = await page.getTextContent();
+  // Safari neumí procházet stream přes for await, proto ho čteme ručně.
+  const items = [],
+    styles = {},
+    reader = page.streamTextContent().getReader();
+  for (let r; !(r = await reader.read()).done;) {
+    items.push(...r.value.items);
+    Object.assign(styles, r.value.styles);
+  }
   return items
     .filter((i) => i.str?.trim())
     .map((i) => ({
