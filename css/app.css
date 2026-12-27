@@ -153,6 +153,7 @@ svg.i {
   stroke-linejoin: round;
 }
 #q {
+  display: block;
   width: 100%;
   height: 46px;
   margin-top: 8px;
